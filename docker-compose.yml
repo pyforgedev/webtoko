@@ -1,3 +1,5 @@
+name: webtoko
+
 services:
   db:
     image: mariadb:11.4
@@ -25,7 +27,7 @@ services:
     environment:
       DB_HOST: db
       DB_USER: root
-      DB_PASS: ""
+      DB_PASS: toko_dev_password
       DB_NAME: toko_kesehatan
     ports:
       - "8080:80"

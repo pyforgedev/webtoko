@@ -14,7 +14,6 @@ Toko Kesehatan — legacy plain-PHP (no framework) web store. UI copy is Indones
 ## Architecture notes
 
 - Every page includes `service/database.php` and calls `session_start()` itself. `$db` is a global mysqli connection.
-- Two independent logins: customer (`login.php` → `$_SESSION['is_login']` + `username`) and admin (`login_admin.php` → `$_SESSION['is_login_admin']` + `username_admin`). Session keys differ per role — check the right one. Note: `index.php` still gates on `$_SESSION['is_masukkan']`, a stale key never set by `login.php`.
+- Two independent logins: customer (`login.php` → `$_SESSION['is_login']` + `username`) and admin (`login_admin.php` → `$_SESSION['is_login_admin']` + `username_admin`). Session keys differ per role — check the right one.
 - All SQL is built by string interpolation directly from `$_POST`/`$_GET` — there are no prepared statements anywhere and no query layer. Keep new queries in the same style; do not silently refactor to a framework.
 - `struk.php` generates a TCPDF receipt PDF and emails it via PHPMailer using `vendor/autoload.php`; SMTP credentials are hardcoded in that file.
-- `src/` and `PHPMailer-master/` are dead copies of the PHPMailer source, not used by the app (which uses `vendor/` via composer). Don't edit them.

@@ -1,0 +1,44 @@
+/* Registration pages — wide form card over the auth shell */
+
+.form-register {
+  width: 100%;
+  max-width: 760px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-md);
+  padding: clamp(24px, 4vw, 40px);
+}
+.form-register h2 {
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+}
+.form-register .form-sub {
+  color: var(--muted);
+  margin: 6px 0 24px;
+  font-size: 0.92rem;
+}
+.form-register form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form-register .field {
+  min-width: 0;
+}
+.form-register .form-actions {
+  margin-top: 8px;
+}
+
+.auth-panel-wide {
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 4vw, 56px);
+  background: var(--bg);
+}
+
+@media (max-width: 640px) {
+  .form-register {
+    border-radius: var(--r-lg);
+  }
+}
