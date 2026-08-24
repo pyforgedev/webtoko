@@ -79,12 +79,12 @@ try {
     $mail->isSMTP();
     $mail->Host       = 'smtp.gmail.com';
     $mail->SMTPAuth   = true;
-    $mail->Username   = 'ujikomalvin@gmail.com'; // Ganti
-    $mail->Password   = 'tonuysczuoczovkj';       // Ganti dengan app password
+    $mail->Username   = 'testemail@example.com'; // Ganti
+    $mail->Password   = 'app_paswords';       // Ganti dengan app password
     $mail->SMTPSecure = 'tls';
     $mail->Port       = 587;
 
-    $mail->setFrom('ujikomalvin@gmail.com', 'Toko Alkes');
+    $mail->setFrom('testemail@example.com', 'Med Shop');
     $mail->addAddress($email_user, $user['username']);
     $mail->addCC($email_admin, 'Admin');
 
